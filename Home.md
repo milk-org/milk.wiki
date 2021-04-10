@@ -53,18 +53,18 @@
 
 ## Writing Code
 
-- [Code format](https://github.com/milk-org/milk/wiki/Coding/Code-format)<!--inTOC-->
-- [Debug tools](https://github.com/milk-org/milk/wiki/Coding/DEBUG-tools)<!--inTOC-->
-- [Error handling](https://github.com/milk-org/milk/wiki/Coding/Error-handling)<!--inTOC-->
+- [Code format](https://github.com/milk-org/milk/wiki/Coding/Code-format.md)<!--inTOC-->
+- [Debug tools](https://github.com/milk-org/milk/wiki/Coding/DEBUG-tools.md)<!--inTOC-->
+- [Error handling](https://github.com/milk-org/milk/wiki/Coding/Error-handling.md)<!--inTOC-->
 
 
 ## Tech notes
 
 
 Draft Pages :
-- [IO conventions](https://github.com/milk-org/milk/wiki/Coding/milk-IO-conventions)<!--inTOC-->
-- [loading data streams](https://github.com/cacao-org/cacao/wiki/Coding/Stream-data-location-and-loading-conventions)<!--inTOC-->
-- [Performance coding](https://github.com/cacao-org/cacao/wiki/Coding/PerformanceCoding)<!--inTOC-->
+- [IO conventions](https://github.com/milk-org/milk/wiki/Coding/milk-IO-conventions.md)<!--inTOC-->
+- [loading data streams](https://github.com/cacao-org/cacao/wiki/Coding/Stream-data-location-and-loading-conventions.md)<!--inTOC-->
+- [Performance coding](https://github.com/cacao-org/cacao/wiki/Coding/PerformanceCoding.md)<!--inTOC-->
 
 
 
