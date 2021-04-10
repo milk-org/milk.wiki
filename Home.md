@@ -26,7 +26,7 @@
 
 ## CLI
 
-- [CLI user input](user/user-CLIinput) <!--inTOC-->
+- [CLI user input](user-CLIinput) <!--inTOC-->
 
 ## Building Blocks
 

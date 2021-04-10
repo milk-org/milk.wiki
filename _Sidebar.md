@@ -7,7 +7,7 @@
 - [OS Performance Tuning](install-OS-performance-tuning) <!--inTOC-->
 # User Guide
 ## CLI
-- [CLI user input](user/user-CLIinput) <!--inTOC-->
+- [CLI user input](user-CLIinput) <!--inTOC-->
 ## Building Blocks
 - [Shared memory images (stream)](user-stream.md) <!--inTOC-->
 - [Process Information structure (procinfo)](user-ProcessInfoStructure) <!--inTOC-->
