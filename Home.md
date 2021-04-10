@@ -9,8 +9,9 @@
 ***
 
 # Installation
-<!-- prefix: install- -->
+<!-- Prefix: install -->
 
+- [Download and Compile](install-DownloadCompile)<!--inTOC-->
 
 ## Tech notes
 
@@ -21,7 +22,7 @@
 ***
 
 # User Guide
-<!-- prefix: user- -->
+<!-- Prefix: user -->
 
 ## CLI
 
@@ -36,13 +37,13 @@
 
 ## Examples
 
-- [milk-tutorial](https://github.com/milk-org/milk/wiki/user-milk-tutorial.md) <!--inTOC-->
+- [milk-tutorial](https://github.com/milk-org/milk/wiki/user-milk-tutorial) <!--inTOC-->
 
 
 ***
 
 # Developer Guide
-<!-- prefix: dev- -->
+<!-- Prefix: dev -->
 
 ## Code Status
 

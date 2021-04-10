@@ -1,6 +1,7 @@
 [Home](Home)
 <!--inTOC-->
 # Installation
+- [Download and Compile](install-DownloadCompile)<!--inTOC-->
 ## Tech notes
 - [Real-Time OS install](https://github.com/milk-org/milk/wiki/install-OS-install-RTC) <!--inTOC-->
 - [OS Performance Tuning](https://github.com/milk-org/milk/wiki/install-OS-performance-tuning) <!--inTOC-->
@@ -12,7 +13,7 @@
 - [Function Parameter Structure structure (FPS)](https://github.com/milk-org/milk/wiki/user-FPS.md) <!--inTOC-->
 ## Modules
 ## Examples
-- [milk-tutorial](https://github.com/milk-org/milk/wiki/user-milk-tutorial.md) <!--inTOC-->
+- [milk-tutorial](https://github.com/milk-org/milk/wiki/user-milk-tutorial) <!--inTOC-->
 # Developer Guide
 ## Code Status
 ## Writing Documentation
