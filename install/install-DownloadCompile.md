@@ -1,8 +1,3 @@
-# Installation
-
-[TOC]
-
----
 
 
 # 1. Download and install milk
@@ -56,14 +51,14 @@ Libraries required :
 
 Install above libraries (centOS):
 
-		sudo yum install readline-devel flex bison-devel fftw3-devel gsl-devel
+	sudo yum install readline-devel flex bison-devel fftw3-devel gsl-devel
 
 Install above libraries (Ubuntu):
 
-		sudo apt-get install libcfitsio3 libcfitsio3-dev libreadline6-dev libncurses5-dev libfftw3-dev libgsl0-dev flex bison
+	sudo apt-get install libcfitsio3 libcfitsio3-dev libreadline6-dev libncurses5-dev libfftw3-dev libgsl0-dev flex bison
 
 
-## 2.2. FITSIO install {#page_installation_details_libraries_fitsio}
+## 2.2. FITSIO install
 
 For reading and writing FITS image files
 
@@ -71,9 +66,9 @@ For reading and writing FITS image files
 - Extract it , README , install it 
 There is the fitsio.h in it. Move it to usr :
 
-		./configure --prefix=/usr
-		make 
-		sudo make install 
+	./configure --prefix=/usr
+	make 
+	sudo make install 
 
 
 ## 2.3. GPU acceleration (optional, but highly recommended)

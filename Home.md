@@ -26,14 +26,17 @@
 
 ## CLI
 
+- [CLI user input](user/user-CLIinput) <!--inTOC-->
+
 ## Building Blocks
 
 - [Shared memory images (stream)](user-stream.md) <!--inTOC-->
-- [Process Information structure (procinfo)](user-procinfo.md) <!--inTOC-->
-- [Function Parameter Structure structure (FPS)](user-FPS.md) <!--inTOC-->
+- [Process Information structure (procinfo)](user-ProcessInfoStructure) <!--inTOC-->
+- [Function Parameter Structure structure (FPS)](user-FunctionParameterStructure) <!--inTOC-->
 
 ## Modules
 
+- [Loading modules](user-LoadingModules) <!--inTOC-->
 
 ## Examples
 
@@ -52,6 +55,8 @@
 
 
 ## Writing Code
+
+- [Working with git](dev-WorkingWithGit) <!--inTOC-->
 
 - [Code format](dev-Code-format)<!--inTOC-->
 - [Debug tools](dev-DEBUG-tools)<!--inTOC-->
