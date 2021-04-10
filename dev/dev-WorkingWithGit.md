@@ -7,20 +7,30 @@
 In dev branch:
 - Update version number in the CMakeList.txt
 - Edit version number in README.md
+- (optional) copy .gitmodules-default to .gitmodules
 
-Update master branch to current dev branch.
+
+Update main branch to current dev branch.
+
+	git checkout main
+	git merge dev
 
 Issue a git tag for the version:
 
-	$ git tag -a vX.YY.ZZ -m "milk version X.YY.ZZ"
-	$ git push origin vX.YY.ZZ
+	git tag -a vX.YY.ZZ -m "milk version X.YY.ZZ"
+	git push origin vX.YY.ZZ
+	git push
 
-Issue tags for submodules (optional, but helpful to track which submodule version makes it into package version):
 
-	$ git submodule foreach git tag -a milk-vX.Y.ZZ -m "milk version X.YY.ZZ"
-	$ git submodule foreach git push origin milk-vX.Y.ZZ
+Then jump back to dev branch
 
-Modules inherit version numbers from the package(s) to which they belong. Consequently, modules that are shared between packages can have parallel version number histories. For example, the version history for a module may be: milk-v0.1.01 -> cacao-v0.1.01 -> cacao-v0.1.02 -> cacao-v0.2.00 -> milk-v0.1.02. Any new version, regardless of which package it is associated with, still includes all previous changes: there is a single version thread.
+	git checkout dev
+	git merge main
+
+And revert to the development version of .gitmodules :
+
+	cp .gitmodules-local .gitmodules
+
 
 
 
