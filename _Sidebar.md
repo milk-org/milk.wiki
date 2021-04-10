@@ -17,9 +17,9 @@
 ## Code Status
 ## Writing Documentation
 ## Writing Code
-- [Code format](https://github.com/milk-org/milk/wiki/dev-Code-format.md)<!--inTOC-->
-- [Debug tools](https://github.com/milk-org/milk/wiki/dev-DEBUG-tools.md)<!--inTOC-->
-- [Error handling](https://github.com/milk-org/milk/wiki/dev-Error-handling.md)<!--inTOC-->
+- [Code format](https://github.com/milk-org/milk/wiki/dev-Code-format)<!--inTOC-->
+- [Debug tools](https://github.com/milk-org/milk/wiki/dev-DEBUG-tools)<!--inTOC-->
+- [Error handling](https://github.com/milk-org/milk/wiki/dev-Error-handling)<!--inTOC-->
 ## Tech notes
 - [IO conventions](https://github.com/milk-org/milk/wiki/dev-milk-IO-conventions.md)<!--inTOC-->
 - [loading data streams](https://github.com/cacao-org/cacao/wiki/dev-Stream-data-location-and-loading-conventions.md)<!--inTOC-->
