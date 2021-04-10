@@ -16,6 +16,7 @@
 ## Tech notes
 
 - [Real-Time OS install](https://github.com/milk-org/milk/wiki/OS-install-RTC) <!--inTOC-->
+- [Real-Time OS install](https://github.com/milk-org/milk/wiki/Install/OS-install-RTC) <!--inTOC-->
 - [OS Performance Tuning](https://github.com/milk-org/milk/wiki/OS-performance-tuning) <!--inTOC-->
 
 
