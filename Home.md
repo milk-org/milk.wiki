@@ -1,6 +1,4 @@
-# What is milk ?
 
-## Overview
 
 
 
@@ -10,12 +8,12 @@
 # Installation
 
 
-***
+
 
 ## Tech notes
 
-- [Real-Time OS install](https://github.com/milk-org/milk/wiki/OS-install-RTC)
-- [OS Performance Tuning](https://github.com/milk-org/milk/wiki/OS-performance-tuning)
+- [Real-Time OS install](https://github.com/milk-org/milk/wiki/OS-install-RTC) <!--inTOC-->
+- [OS Performance Tuning](https://github.com/milk-org/milk/wiki/OS-performance-tuning) inTOC
 
 
 ***
@@ -40,11 +38,18 @@
 
 # Contributing, Coding with milk
 
+## Code status
+
+
+## Writing Documentation
+
+
 ## Writing Code: Conventions and tools
 
 - [Code format](https://github.com/milk-org/milk/wiki/Code-format)
 - [Debug tools](https://github.com/milk-org/milk/wiki/DEBUG-tools)
 - [Error handling](https://github.com/milk-org/milk/wiki/Error-handling)
+
 
 ## Tech notes
 
