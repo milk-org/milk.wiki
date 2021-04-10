@@ -1,59 +1,44 @@
-# Installation {#page_installation}
-
-@note This file: ./src/CommandLineInterface/doc/DownloadCompile.md
+# Installation
 
 [TOC]
 
 ---
 
 
-# 1. Download and install milk {#milkinstall}
-
-@warning This page describes installation of the core package milk. If you install application package (cacao or coffee), replace "milk" with "cacao" in these instructions.
+# 1. Download and install milk
 
 
-## 1.1. Download and compile {#milkinstall_downloadcompile}
 
-@verbatim
-git clone --recursive https://github.com/cacao-org/milk milk
-cd milk
-mkdir _build
-cd _build
-cmake ..
-# If you use NVIDIA GPUs, install cuda and magma libraries, and use "cmake .. -DUSE_MAGMA=ON"
-make
-sudo make install
-@endverbatim
+## 1.1. Download and compile
 
 
-## 1.2. Post-installation {#milkinstall_postinstall}
+
+
+## 1.2. Post-installation 
 
 You may need to add /usr/local/lib to LD_LIBRARY_PATH environment variable:
 
-@verbatim
-echo "/usr/local/lib" > usrlocal.conf
-sudo mv usrlocal.conf /etc/ld.so.conf.d/
-sudo ldconfig -v
-@endverbatim
+	echo "/usr/local/lib" > usrlocal.conf
+	sudo mv usrlocal.conf /etc/ld.so.conf.d/
+	sudo ldconfig -v
+
 
 
 ## 1.3. tmpfs (optional) {#milkinstall_tmpfs}
 
 OPTIONAL: Create tmpfs disk for high performance I/O:
 
-@verbatim
-echo "tmpfs /milk/shm tmpfs rw,nosuid,nodev" | sudo tee -a /etc/fstab
-sudo mkdir -p /milk/shm
-sudo mount /milk/shm
-@endverbatim
+	echo "tmpfs /milk/shm tmpfs rw,nosuid,nodev" | sudo tee -a /etc/fstab
+	sudo mkdir -p /milk/shm
+	sudo mount /milk/shm
 
 
 ---
 
-# 2. Dependancies {#page_installation_details}
+# 2. Dependancies
 
 
-## 2.1. Libraries {#page_installation_details_libraries}
+## 2.1. Libraries
 
 Libraries required :
 
@@ -91,7 +76,7 @@ There is the fitsio.h in it. Move it to usr :
 		sudo make install 
 
 
-## 2.3. GPU acceleration (optional, but highly recommended) {#page_installation_details_gpuacceleration}
+## 2.3. GPU acceleration (optional, but highly recommended)
 
 Required libraries:
 
@@ -108,58 +93,48 @@ configure script uses pkg-config to find the package. You need to add in .bashrc
 ---
 
 
-# 3. Running multiple versions {#milk_multipleversions}
+# 3. Running multiple versions 
 
 
 @warning Untested, may require tweaking
 
 To install independant versions on the same system, download source code in separate source directories:
 
-@verbatim
-cd $HOME/src
-git clone --recursive https://github.com/milk-org/milk milk-1
-git clone --recursive https://github.com/milk-org/milk milk-2
-@endverbatim
+	cd $HOME/src
+	git clone --recursive https://github.com/milk-org/milk milk-1
+	git clone --recursive https://github.com/milk-org/milk milk-2
 
 
 
 Compile each copy with a different target directory :
 
-@verbatim
-cd $HOME/src/milk-1
-mkdir _build
-cd _build
-cmake -DCMAKE_INSTALL_PREFIX=/usr/local/milk-1 ..
-sudo make install
-@endverbatim
+	cd $HOME/src/milk-1
+	mkdir _build
+	cd _build
+	cmake -DCMAKE_INSTALL_PREFIX=/usr/local/milk-1 ..
+	sudo make install
 
-@verbatim
-cd $HOME/src/milk-2
-mkdir _build
-cd _build
-cmake -DCMAKE_INSTALL_PREFIX=/usr/local/milk-2 ..
-sudo make install
-@endverbatim
+
+	cd $HOME/src/milk-2
+	mkdir _build
+	cd _build
+	cmake -DCMAKE_INSTALL_PREFIX=/usr/local/milk-2 ..
+	sudo make install
 
 
 To make version 1 the default on the system :
 
-@verbatim
-sudo ln -s /usr/local/milk-1 /usr/local/milk
-@endverbatim
+	sudo ln -s /usr/local/milk-1 /usr/local/milk
 
 
 To run an instance of version 2 :
 
-@verbatim
-LD_LIBRARY_PATH=/usr/local/milk-2/lib PATH=/usr/local/milk-2/bin milk
-@endverbatim
+	LD_LIBRARY_PATH=/usr/local/milk-2/lib PATH=/usr/local/milk-2/bin milk
 
 
 Additionally, each version may have its own independent shared memory space for streams :
-@verbatim
-MILK_SHM_DIR=/milk-2/shm LD_LIBRARY_PATH=/usr/local/milk-2/lib PATH=/usr/local/milk-2/bin milk
-@endverbatim
+
+	MILK_SHM_DIR=/milk-2/shm LD_LIBRARY_PATH=/usr/local/milk-2/lib PATH=/usr/local/milk-2/bin milk
 
 
 
