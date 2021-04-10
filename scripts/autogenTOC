@@ -1,0 +1,11 @@
+#/bin/bash
+
+# Auto-generate TOC frim home page
+
+INPUT="Home.md"
+OUTPUT="_Sidebar.md"
+
+echo "[Home](Home)" > $OUTPUT
+grep '#\|inTOC' Home.md >> $OUTPUT
+
+
