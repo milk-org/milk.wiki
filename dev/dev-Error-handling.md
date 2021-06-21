@@ -16,7 +16,7 @@ Proposed guidelines for developers are provided in this document.
 
 # 1. Functions return value
 
-## Guideline
+## Overview
 **Whenever practical: function should return error code, and computation results should be returned by pointer**
 
 The function should return a value of type errno_t.
@@ -40,6 +40,22 @@ Functions that return an error code would be clearly identified by the errno_t r
 errno_t computecosine_returnscode(float inputval, float *returnval);   // returns error code
 float   computecosine_returnserrc(float inputval);                     // returns computation result
 ~~~
+
+
+## FUNC_RETURN_FAILURE macro
+
+Use the macro to handle errors on function calls.
+
+~~~
+errno_t fret = function1(arg0, arg1);
+if( fret != RETURN_SUCCESS)
+{
+    FUNC_RETURN_FAILURE("Call to function1 failed with arguments %d %d", arg0, arg1);
+}
+~~~
+
+The macro will print an error message and return an error code.
+
 
 ## Error codes
 
