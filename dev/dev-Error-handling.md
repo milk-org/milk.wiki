@@ -255,7 +255,7 @@ if(fp_test == NULL) {
 
 
 
-# 4. Tracing errors in DEBUG mode
+# 4. Tracing code status in DEBUG mode
 
 Some bugs can be found with the printf-based method: include printf statements to find where/why the code crashes. Use stderr instead of stdout: as the stdout is buffered, you application can crash before flushing the stdout buffer. For fast debug, it's safer to you stderr. Alternatively, use fflush(stdout).
 
@@ -269,7 +269,27 @@ General Practices:
 - When an error cannot be handled, call abort()
 
 
-## 4.1. Compiling with debug options
+## 4.1. DEBUG_TRACEPOINT syntax conventions
+
+Examples 
+
+~~~
+int function_example(int a1, int a2)
+{
+    int sum;
+
+    # FARG : function argument
+    DEBUG_TRACEPOINT("FARG %d %d", a1, a2):
+
+    DEBUG("summing two numbers");
+    sum = a1 + a2;
+
+    # FOUT : functiom result
+    DEBUG_TRACEPOINT("FOUT %d", sum):
+}
+~~~
+
+## 4.2. Compiling with debug options
 
 	cd _build
 	rm CMakeCache.txt
@@ -281,8 +301,19 @@ General Practices:
 The cmake **Debug** build type sets NDEBUG to enables debugging features, and uses compilation options "-Wall -g -O0".
 
 
+## 4.3. Exit on Error mode
 
-## 4.1. Catching signals (enabled by default)
+To enable the exit-on-error mode, set env variable MILK_ERROREXIT 
+
+~~~
+        MILK_ERROREXIT=1 milk
+~~~
+
+milk will then exit on error, and write file milk-codetracepoint.log.
+
+
+
+## 4.4. Catching signals (enabled by default)
 
 To enable signals catching, the following function is called:
 
@@ -293,7 +324,7 @@ errno_t set_signal_catching();  // code in CLIcore.c
 This is enabled by default.vSignal catching will make use of test points (see below): upon exit, it will print the state of the code as last probed by the DEBUG_TRACEPOINT macro.
 
 
-## 4.2. Using DEBUG_TRACEPOINT macro
+## 4.5. Using DEBUG_TRACEPOINT macro
 
 Call the DEBUG_TRACEPOINT macro to collect and stores information at any point of the source code. The corresponding information will be included in the exit report written upon abnormal program exit.
 
