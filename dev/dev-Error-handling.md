@@ -276,6 +276,7 @@ Examples
 ~~~
 int function_example(int a1, int a2)
 {
+    DEBUG_TRACE_FSTART(); // entering function
     int sum;
 
     # FARG : function argument
@@ -286,6 +287,9 @@ int function_example(int a1, int a2)
 
     # FOUT : functiom result
     DEBUG_TRACEPOINT("FOUT %d", sum):
+
+    DEBUG_TRACE_FEXIT(); // exiting function
+    return sum;
 }
 ~~~
 
