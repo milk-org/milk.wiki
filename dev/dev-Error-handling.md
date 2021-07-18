@@ -289,9 +289,10 @@ General Practices:
 Examples 
 
 ~~~
-int function_example(int a1, int a2)
+errno_t function_example(int a1, int a2, int * outval)
 {
     DEBUG_TRACE_FSTART(); // entering function
+
     int sum;
 
     # FARG : function argument
@@ -303,8 +304,12 @@ int function_example(int a1, int a2)
     # FOUT : functiom result
     DEBUG_TRACEPOINT("FOUT %d", sum):
 
+    if(outval != NULL)
+    {
+        *outval = sum;
+    }
     DEBUG_TRACE_FEXIT(); // exiting function
-    return sum;
+    return RETURN_SUCCESS;
 }
 ~~~
 
@@ -343,27 +348,12 @@ errno_t set_signal_catching();  // code in CLIcore.c
 This is enabled by default.vSignal catching will make use of test points (see below): upon exit, it will print the state of the code as last probed by the DEBUG_TRACEPOINT macro.
 
 
-## 4.5. Using DEBUG_TRACEPOINT macro
+## 4.5. Using `DEBUG_TRACEPOINT` macro
 
-Call the DEBUG_TRACEPOINT macro to collect and stores information at any point of the source code. The corresponding information will be included in the exit report written upon abnormal program exit.
+Call the `DEBUG_TRACEPOINT` macro to collect and stores information at any point of the source code. The corresponding information will be included in the exit report written upon abnormal program exit.
 
-The macro source code is in CLIcore.h :
-
-~~~
-#ifdef NDEBUG || defined(STANDALONE)
-#define DEBUG_TRACEPOINT(...)
-#else
-#define DEBUG_TRACEPOINT(...) do { \
-sprintf(data.testpoint_file, "%s", __FILE__); \
-sprintf(data.testpoint_func, "%s", __func__); \
-data.testpoint_line = __LINE__; \
-clock_gettime(CLOCK_REALTIME, &data.testpoint_time); \
-sprintf(data.testpoint_msg, __VA_ARGS__); \
-} while(0)
-#endif
-~~~
-
-To use testpoints, compile in DEBUG mode, and then call the  DEBUG_TRACEPOINT macro. The macro should always be called before abort().
+The macro source code is in CLIcore.h.
+To use testpoints, compile in DEBUG mode, and then call the `DEBUG_TRACEPOINT` macro. The macro should always be called before abort().
 
 Examples :
 
