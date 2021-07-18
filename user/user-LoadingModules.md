@@ -230,7 +230,7 @@ We assume here that you have created a module and you would like to push it to t
 
 
 
-# 4. Custom modules {#page_LoadingModules_custom}
+# 4. Custom modules
 
 
 Additional custom modules may also be compiled independently from the main compile process. This is not the preferred option, and there is a performance hit, as the benefits of link-time optimization will be lost.
