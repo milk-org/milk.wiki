@@ -50,9 +50,9 @@ float   computecosine(
 ~~~
 
 
-## 'FUNC_RETURN_FAILURE' and 'FUNC_CHECK_RETURN' macros
+## `FUNC_RETURN_FAILURE` and `FUNC_CHECK_RETURN` macros
 
-Use the 'FUNC_RETURN_FAILURE' to handle errors.
+Use the `FUNC_RETURN_FAILURE` to handle errors.
 
 ~~~
 errno_t fret = function1(arg0, arg1);
@@ -64,7 +64,7 @@ if( fret != RETURN_SUCCESS)
 
 The macro will print an error message and exit the function returning an error code.
 
-The 'FUNC_CHECK_RETURN' macro runs a function, checks its return value and handles error return value : 
+The `FUNC_CHECK_RETURN` macro runs a function, checks its return value and handles error return value : 
 
 ~~~
 FUNC_CHECK_RETURN(
