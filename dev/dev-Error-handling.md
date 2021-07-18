@@ -23,7 +23,9 @@ The function should return a value of type errno_t.
 See examples and guidelines [here](https://wiki.sei.cmu.edu/confluence/display/c/ERR02-C.+Avoid+in-band+error+indicators)
 
 ~~~
-errno_t myfunction(int *returnval);
+errno_t myfunction(
+    int *returnval
+);
 ~~~
 
 Note that errno_t is part of C11's annex K, so it may not be supported by all compiles. Add the following code 
@@ -37,14 +39,20 @@ typedef int errno_t;
 Functions that return an error code would be clearly identified by the errno_t return type:
 
 ~~~
-errno_t computecosine_returnscode(float inputval, float *returnval);   // returns error code
-float   computecosine_returnserrc(float inputval);                     // returns computation result
+errno_t computecosine(
+    float inputval, 
+    float *returnval
+);   // returns error code
+
+float   computecosine(
+    float inputval
+);                     // returns computation result
 ~~~
 
 
-## FUNC_RETURN_FAILURE macro
+## 'FUNC_RETURN_FAILURE' and 'FUNC_CHECK_RETURN' macros
 
-Use the macro to handle errors on function calls.
+Use the 'FUNC_RETURN_FAILURE' to handle errors.
 
 ~~~
 errno_t fret = function1(arg0, arg1);
@@ -54,8 +62,15 @@ if( fret != RETURN_SUCCESS)
 }
 ~~~
 
-The macro will print an error message and return an error code.
+The macro will print an error message and exit the function returning an error code.
 
+The 'FUNC_CHECK_RETURN' macro runs a function, checks its return value and handles error return value : 
+
+~~~
+FUNC_CHECK_RETURN(
+    function1(arg0, arg1)
+);
+~~~
 
 ## Error codes
 
