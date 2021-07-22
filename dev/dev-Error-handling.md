@@ -370,3 +370,8 @@ if(a<b) {
 
 ~~~
 
+## 4.6. Writing code trace to file as program is running
+
+~~~
+MILK_WRITECODETRACE=1 milk
+~~~
