@@ -58,7 +58,7 @@
 
 - [Working with git](dev-WorkingWithGit) <!--inTOC-->
 - [Code format](dev-Code-format)<!--inTOC-->
-- [Debug tools](dev-DEBUG-tools)<!--inTOC-->
+- [Debugging milk](dev-DEBUG-tools)<!--inTOC-->
 - [Error handling](dev-Error-handling)<!--inTOC-->
 
 

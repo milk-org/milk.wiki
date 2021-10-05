@@ -1,6 +1,6 @@
 #/bin/bash
 
-# Auto-generate TOC frim home page
+# Auto-generate TOC from home page
 
 INPUT="Home.md"
 OUTPUT="_Sidebar.md"
