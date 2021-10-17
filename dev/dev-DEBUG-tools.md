@@ -1,6 +1,6 @@
-# Debug tools
 
-## 1. Running milk in debug mode
+
+# Running milk in debug mode
 
 Most errors can be tracked by running milk in debug mode.
 
@@ -11,12 +11,14 @@ cmake -DCMAKE_BUILD_TYPE=Debug ..
 
 
 
-## 2. Using a debugger
+
+
+# Using a debugger
 
 The standard tool is gdb (GNU Debugger) : https://www.gnu.org/software/gdb/
 
 
-## 3. Using memcheck
+# Using memcheck
 
 ~~~
 OPTION="--leak-check=full --show-leak-kinds=all"
