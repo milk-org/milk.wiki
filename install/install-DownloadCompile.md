@@ -30,9 +30,26 @@ sudo mkdir -p /milk/shm
 sudo mount /milk/shm
 ```
 
+Next define the `MILK_SHM_DIR` environment variable by adding the following line to `/etc/profile.d/milk.sh` or your `~/.bash_aliases` file:
+```
+export MILK_SHM_DIR=/milk/shm
+```
+
+
+## 1.4 Path Setup
+Setup the PATH environment variable to point to the milk binary.  First it is useful to create a symbolic link to the current version of milk (see below for information about running multiple versions).  Run the command:
+```
+$ sudo ln -s /usr/local/milk-<version> /usr/local/milk
+```
+
+Next add the `milk/bin` directory to your PATH by creating and editing `/etc/profile.d/milk.sh` to add the following line or adding the following line to your `~/.bash_aliases` file:
+```
+export PATH=${PATH}:/usr/local/milk/bin
+```
+
 ---
 
-# 2. Dependancies
+# 2. Dependencies
 
 
 ## 2.1. Libraries
