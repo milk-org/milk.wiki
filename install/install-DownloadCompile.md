@@ -47,6 +47,16 @@ Next add the `milk/bin` directory to your PATH by creating and editing `/etc/pro
 export PATH=${PATH}:/usr/local/milk/bin
 ```
 
+## 1.5 Linker Setup
+To allow the dynamic linker to find the milk libraries, create the file `/etc/ld.so.conf.d/milk.conf` (requires sudo) and add the following line to it:
+```
+/usr/local/milk/lib
+```
+and then run the command
+```
+$ sudo ldconfig
+```
+
 ---
 
 # 2. Dependencies
