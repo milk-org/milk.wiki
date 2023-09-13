@@ -1,4 +1,4 @@
-# Function Parameter Structure (FPS) {#page_FunctionParameterStructure}
+# Function Parameter Structure (FPS)
 
 @note This file: ./src/CommandLineInterface/doc/FunctionParameterStructure.md
 
