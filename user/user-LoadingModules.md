@@ -15,18 +15,28 @@ Users can create additional modules, and following a few milk-specific conventio
 
 
 milk is organized in modules, each compiled as a shared object and loaded at runtime.
+Modules can be grouped in plugins.
 
-## 1.1. Compiling
+## 1.1. Loading source code and compiling
 
-While milk comes with its own set of modules, others can be added at runtime. Modules that conform to milk specifications can be downloaded and added by following these steps:
+While milk comes with its own set of modules, and others can be added at runtime.
+Modules that conform to milk specifications can be downloaded and added by following these steps:
 
 ```bash
+# INDIVIDUAL MODULES
 # execute these commands from the source root directory (for example ~./milk/)
 # move to source subdir, where module directories are located
 cd ./src
-
 # Download a new module
 git clone https://github.com/milk-org/NewModuleName
+
+# or
+
+# PLUGINS
+cd ./plugins
+# Download a new plugin (group of modules)
+git clone https://github.com/milk-org/pluginName
+
 
 # move to build directory
 cd ../_build
@@ -39,22 +49,11 @@ cmake ..
 sudo make install
 ```
 
-## 1.2. Runtime linking
+Note that cmake will look for modules in both ./src and ./plugins, so there is no need to explicitely tell the compilation script that new module(s) have been added.
 
-Note that the commands above will compile the module into a shared object, but it will not be loaded by default at runtime. There are 4 options to load the module into the milk executable, detailed in the following section. For example, the new module may be loaded within the milk command line interface as follows:
 
-```
-# start milk
-milk
 
-# load module from command line interface
-milk > mload milkNewModuleName
-
-# check list of modules. NewModuleName should appear
-milk > m?
-```
-
-## 1.3. A simple example
+## 1.2. A simple example
 
 milk includes an example module, which is not compiled or linked by default, to demonstrate how to write and add modules.
 
@@ -76,7 +75,7 @@ Check the source code (well documented) to see how modules are written. To compi
 
 ```bash
 cd _build
-cmake .. -DEXTRAMODULES="milk_module_example"
+cmake ..
 make
 sudo make install
 ```
@@ -105,15 +104,15 @@ milk > listim
 
 
 
-# 2. Linking Modules to CLI
+# 2. Loading Modules
 
-
-## 2.1. Automatic linking from `./milklib/` directory
+## 2.1. Automatic loading from `./milklib/` directory
 
 Any shared object in the local `./milklib/` subdirectory of source code will be loaded upon startup.
 
 Exzmple customization based on milklib content:
-```
+
+```bash
 mkdir milklib
 cd milklib
 ln -s /usr/local/milk/lib/libmilkmoduleexample.so libmilkmoduleexample.so
@@ -125,7 +124,7 @@ milk
 
 
 
-## 2.2. Linking module from within CLI with soload
+## 2.2. Loading module from within CLI with soload
 
 Pre-compiled modules can be linked with the `soload` command within the CLI:
 
@@ -141,6 +140,7 @@ Provided that the module follows milk conventions, linking the module will add t
 milk > m?                # lists linked modules
 milk > m? <ModuleName>   # lists CLI commands in the module
 ```
+
 
 ## 2.3. Linking module from within CLI with mload
 
@@ -183,7 +183,7 @@ will link modules `MyFirstModule` and `MySecondModule`.
 ---
 
 
-# 3. Writing and Compiling Modules
+# 3. Writing Modules
 
 
 
@@ -193,31 +193,9 @@ Modules that are always loaded upon startup are explicitely listed in CLImain.c.
 The library should include a function `initlib_<modulename>` to be executed when the module is loaded.
 This function should register functions to the command line interface, as done for all other modules that are part of the distribution.
 
-\see http://www.linux-mag.com/id/1028/ for instructions to create shared libraries that can be loaded as modules.
-\see https://www.gnu.org/software/automake/manual/html_node/Libtool-Convenience-Libraries.html
 
 
-
-## 3.2. Adding modules to the main package compilation
-
-The preferred way to add modules is to have them within the main source code directory alongside default modules, following the same conventions and locations as the default modules.
-A new module should then have the following files in the `./src/<ModuleName>/` directory:
-
-- `CMakeLists.txt` file
-- source code files (.c and .h files)
-
-
-To compile the module and its dependencies:
-
-```bash
-cmake --build . --target milkmoduleexample
-```
-
-
-
-
-
-## 3.3. Adding new module to github
+## 3.2. Adding new module to github
 
 We assume here that you have created a module and you would like to push it to the main github package org (we assume here milk-org).
 
