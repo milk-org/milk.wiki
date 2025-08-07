@@ -20,36 +20,39 @@ milk is organized in modules, each compiled as a shared object and loaded at run
 
 While milk comes with its own set of modules, others can be added at runtime. Modules that conform to milk specifications can be downloaded and added by following these steps:
 
-	# execute these commands from the source root directory (for example ~./milk/)
-	# move to source subdir, where module directories are located
-	$ cd ./src
+```bash
+# execute these commands from the source root directory (for example ~./milk/)
+# move to source subdir, where module directories are located
+cd ./src
 
-	# Download a new module
-	$ git clone https://github.com/milk-org/NewModuleName
-	
-	# move to build directory
-	$ cd ../_build
-	
-	# Add new module to compile script
-	$ cmake .. -DEXTRAMODULES="NewModuleName"
-	
-	# compile and install
-	$ sudo make install
+# Download a new module
+git clone https://github.com/milk-org/NewModuleName
 
+# move to build directory
+cd ../_build
+
+# Compile
+# any module within ./src will be compiled
+cmake ..
+
+# compile and install
+sudo make install
+```
 
 ## 1.2. Runtime linking
 
 Note that the commands above will compile the module into a shared object, but it will not be loaded by default at runtime. There are 4 options to load the module into the milk executable, detailed in the following section. For example, the new module may be loaded within the milk command line interface as follows:
 
-	# start milk
-	$ milk
-	
-	# load module from command line interface
-	milk> mload milkNewModuleName 
-	
-	# check list of modules. NewModuleName should appear
-	milk> m?
+```
+# start milk
+milk
 
+# load module from command line interface
+milk > mload milkNewModuleName
+
+# check list of modules. NewModuleName should appear
+milk > m?
+```
 
 ## 1.3. A simple example
 
@@ -57,21 +60,26 @@ milk includes an example module, which is not compiled or linked by default, to 
 
 The example module is in directory 'src/milk_module_example' :
 
-	$ cd src/milk_module_example
-	$ ls
+```bash
+cd src/milk_module_example
+ls
 	CMakeLists.txt
 	create_example_image.c
 	create_example_image.h
 	milk_module_example.c
 	milk_module_example.h
 	... additional .c and .h files
+```
+
 
 Check the source code (well documented) to see how modules are written. To compile :
 
-	$ cd _build
-	$ cmake .. -DEXTRAMODULES="milk_module_example"
-	$ make
-	$ sudo make install
+```bash
+cd _build
+cmake .. -DEXTRAMODULES="milk_module_example"
+make
+sudo make install
+```
 
 Lets run it :
 
@@ -160,7 +168,7 @@ milk > <shortname>.<functionname> <arguments...>
 
 Upon startup, milk will read the CLI_ADD_LIBS environment variable to link shared objects. For example:
 
-```
+```bash
 CLI_ADD_LIBS="/usr/local/milk/lib/libMyFirstModule.so /usr/local/milk/lib/libMySecondModule.so" milk
 ```
 
@@ -192,84 +200,44 @@ This function should register functions to the command line interface, as done f
 
 ## 3.2. Adding modules to the main package compilation
 
-The preferred way to add modules is to have them within the main source code directory alongside default modules, following the same conventions and locations as the default modules. A new module should then have the following files in the `./src/<ModuleName>/` directory:
+The preferred way to add modules is to have them within the main source code directory alongside default modules, following the same conventions and locations as the default modules.
+A new module should then have the following files in the `./src/<ModuleName>/` directory:
 
 - `CMakeLists.txt` file
 - source code files (.c and .h files)
 
 
-The `EXTRAMODULES` option is then used to add entry(ies) to the list of compiled modules. For example:
+To compile the module and its dependencies:
 
-	cmake .. -DEXTRAMODULES="WFpropagate;OpticsMaterials"
-
-will compile modules `WFpropagate` and `OpticsMaterials` in addition to default modules. The extra modules shared objects will be `/usr/local/lib/libWFpropagate.so` and `/usr/local/lib/libOpticsMaterials.so`, and can be loaded with any of the methods described in the linking section.
-
-
-@attention Adding entries with the EXTRAMODULES option will compile the corresponding shared objects, but will not have them loaded upon execution of the main executable. See section @ref page_LoadingModules_compiling_autoloading.
-
-
-
-## 3.3. Automatic loading
-
-Several options are available to have the additional module(s) automatically loaded every time:
-
-- Copy or link the shared object to the `./lib/` directory.
-
-For example:
-
-	ln -s /usr/local/lib/libWFpropagate.so ~./lib/libWFpropagate.so
-
-
-- Create a system-wide environment variable CLI_ADD_LIBS in `~/.bashrc`
-
-@note Several versions of the executable can also be defined, each with its own set of automatically loaded modules. For example, the following line can be saved as an executable script:
-
-	CLI_ADD_LIBS="/usr/local/libs/libWFpropagate.so" milk
-
-
-
-## 3.4. Adding new module to github
-
-We assume here that you have created a module and you would like to push it to the main github package org (we assume here milk-org). 
-
-	# First, create the repo in github, then run the following commands:
-	cd ./MyModuleName/
-	git init
-	git add .
-	git commit -m "First commit"
-	git remote add origin https://github.com/milk-org/MyModuleName
-	git config credential.helper store       # For convenience
-	# Create repo on github, then ...
-	git push --set-upstream origin master
-	# Now we create dev branch
-	git checkout -b dev
-	git push --set-upstream origin dev
+```bash
+cmake --build . --target milkmoduleexample
+```
 
 
 
 
 
-# 4. Custom modules
+## 3.3. Adding new module to github
+
+We assume here that you have created a module and you would like to push it to the main github package org (we assume here milk-org).
+
+```bash
+# First, create the repo in github, then run the following commands:
+cd ./MyModuleName/
+git init
+git add .
+git commit -m "First commit"
+git remote add origin https://github.com/milk-org/MyModuleName
+
+# Create repo on github, then ...
+git push --set-upstream origin main
+# Now we create dev branch
+git checkout -b dev
+git push --set-upstream origin dev
+```
 
 
-Additional custom modules may also be compiled independently from the main compile process. This is not the preferred option, and there is a performance hit, as the benefits of link-time optimization will be lost.
 
-To compile a custom module :
-
-	cd exampleModule
-	gcc -c -I.. -fPIC exampleModule.c
-	gcc -c -fPIC compute_pi.c -Ofast
-	gcc -shared -I.. -fPIC exampleModule.o compute_pi.o -o libexamplemodule.so -lc
-	
-To load the new modules automatically on milk startup, create a sym link in the milk's lib directory:
-
-	cd ~/src/milk/lib
-	ln -s ../src/exampleModule/libexamplemodule.so libexamplemodule.so
-
-Alternatively, you can load it from the CLI at anytime:
-
-	milk > soload "<pathtomilk>/src/exampleModule/libexamplemodule.so"
-	
 
 
 ---
