@@ -44,7 +44,7 @@ Documentation tree can be locally built on dev branch with doxygen from main dir
 	$ git checkout dev
 	$ doxygen
 
-To push it on the origin :	
+To push it on the origin :
 
 	$ cd dochtml/html
 	$ git add *

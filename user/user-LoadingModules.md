@@ -75,7 +75,7 @@ Check the source code (well documented) to see how modules are written. To compi
 
 Lets run it :
 
-```bash
+```
 # start milk
 milk
 
@@ -93,7 +93,7 @@ milk > mex.func1 im1 1.2
 
 # check the image is in memory
 milk > listim
----
+```
 
 
 
