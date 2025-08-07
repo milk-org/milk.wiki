@@ -1,23 +1,23 @@
 # Code Style
- 
+
  Recommended code style (using astyle notations) :
- 
+
 * -A1: Allman style uses broken braces.
 * -s4: 4 space indent
 * -U: Remove unnecessary space padding around parenthesis..
-* -p: Insert space padding around operators. 
+* -p: Insert space padding around operators.
 * -j: Add braces to unbraced one line conditional statements.
 * -xC80 : maximum 80 char per line
 * -xG: Indent 'class' and 'struct' access modifiers, 'public:', 'protected:' and 'private:', one half indent.
 * -S: Indent 'switch' blocks so that the 'case X:' statements are indented in the switch block. The entire case block is indented.
 * -k3: Attach a pointer or reference operator (*, &, or ^) to the variable name (right).
- 
+
  Code style can be achieved with the **astyle** command :
- 
+
 ~~~bash
 astyle -A1 -s4 -U -p -j -xC80 -xG -S -k3
 ~~~
- 
+
 Can also be integrated with Visual Studio, Emacs, Vim (and others) and can format just the selected lines (or with git/svn to format some diff).
 
 To set up as a github pre-commit hook, create/edit file .git/hooks/pre-commit : (don't forget to add exec permission)

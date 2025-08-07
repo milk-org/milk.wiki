@@ -14,7 +14,7 @@ Users can create additional modules, and following a few milk-specific conventio
 # 1. Overview
 
 
-milk is organized in modules, each compiled as a shared object and loaded at runtime. 
+milk is organized in modules, each compiled as a shared object and loaded at runtime.
 
 ## 1.1. Compiling
 
@@ -23,7 +23,7 @@ While milk comes with its own set of modules, others can be added at runtime. Mo
 	# execute these commands from the source root directory (for example ~./milk/)
 	# move to source subdir, where module directories are located
 	$ cd ./src
-	
+
 	# Download a new module
 	$ git clone https://github.com/milk-org/NewModuleName
 	
@@ -70,30 +70,29 @@ Check the source code (well documented) to see how modules are written. To compi
 
 	$ cd _build
 	$ cmake .. -DEXTRAMODULES="milk_module_example"
+	$ make
 	$ sudo make install
 
 Lets run it :
 
-	# start milk
-	$ milk
-	
-	# load module. Notice that milk is appended to module name
-	# milk> mload milkmilk_module_example
-	# Alternatively, load module as "mex" (short for module example)
-	milk> mloadas milkmilk_module_example mex
-	
-	# check we have it
-	milk> m?
-	
-	# run the test function, which creates an image
-	# note you can tab complete after typying "mex." to list functions
-	milk> mex.func1 im1 1.2
-	
-	# check the image is in memory
-	milk> listim
+```bash
+# start milk
+milk
 
+# load module. Note that _s are removed from name
+# milk> mload milkmoduleexample
+# Alternatively, load module as "mex" (short for module example)
+milk > mloadas milkmoduleexample mex
 
+# check we have it
+milk > m?
 
+# run the test function, which creates an image
+# note you can tab complete after typying "mex." to list functions
+milk > mex.func1 im1 1.2
+
+# check the image is in memory
+milk > listim
 ---
 
 

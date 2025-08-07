@@ -5,7 +5,7 @@
 
 A few guidelines to provide information to the compiler (and the programmer).
 
-Use **const** 
+Use **const**
 
 ~~~{.c}
 const float pi = 3.14;
