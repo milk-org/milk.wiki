@@ -35,11 +35,12 @@ The process waits for a fixed time delay before proceeding.
 - Uses `nanosleep` to wait for the duration specified in `processinfo->triggerdelay`.
 - The status is set to `PROCESSINFO_TRIGGERSTATUS_WAITING` before the sleep and `PROCESSINFO_TRIGGERSTATUS_RECEIVED` after.
 
-## 2.3. Counter polling (`PROCESSINFO_TRIGGERMODE_CNT0` and `PROCESSINFO_TRIGGERMODE_CNT1`)
+## 2.3. Counter polling (`PROCESSINFO_TRIGGERMODE_CNT0`, `PROCESSINFO_TRIGGERMODE_CNT1`, `PROCESSINFO_TRIGGERMODE_CNT2`)
 
 The process polls the image stream counters to detect updates.
 - **CNT0**: Polls `data.image[trigID].md[0].cnt0`.
 - **CNT1**: Polls `data.image[trigID].md[0].cnt1`.
+- **CNT2**: Polls `data.image[trigID].md[0].cnt2`. This mode allows an external reader or controller to drive the loop flow by incrementing this specific counter.
 - The function enters a busy-wait loop (with `usleep(5)`) until the counter changes.
 - It calculates missed frames by comparing the new counter value with the previous one.
 
@@ -55,6 +56,18 @@ This is the standard and most efficient synchronization mode for event-driven pr
 ## 2.5. Semaphore with Propagated Timeouts (`PROCESSINFO_TRIGGERMODE_SEMAPHORE_PROP_TIMEOUTS`)
 
 Similar to the standard semaphore mode but explicitly handles timeout propagation logic, useful when chains of processes depend on each other and latency constraints must be respected.
+
+## 2.6 Summary Table of Trigger Modes
+
+| Value | Trigger Mode | Description |
+| :---: | :--- | :--- |
+| 0 | `PROCESSINFO_TRIGGERMODE_IMMEDIATE` | No waiting, returns immediately. |
+| 1 | `PROCESSINFO_TRIGGERMODE_CNT0` | Trigger on `cnt0` increment (image update). |
+| 2 | `PROCESSINFO_TRIGGERMODE_CNT1` | Trigger on `cnt1` increment (slice update). |
+| 3 | `PROCESSINFO_TRIGGERMODE_SEMAPHORE` | Wait for semaphore post (standard). |
+| 4 | `PROCESSINFO_TRIGGERMODE_DELAY` | Wait for a fixed time delay. |
+| 5 | `PROCESSINFO_TRIGGERMODE_SEMAPHORE_PROP_TIMEOUTS` | Semaphore wait with timeout propagation. |
+| 6 | `PROCESSINFO_TRIGGERMODE_CNT2` | Trigger on `cnt2` increment (external event). |
 
 ---
 
