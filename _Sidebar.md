@@ -12,6 +12,7 @@
 - [Shared memory images (stream)](user-stream.md) <!--inTOC-->
 - [Process Information structure (procinfo)](user-ProcessInfoStructure) <!--inTOC-->
 - [Function Parameter Structure structure (FPS)](user-FunctionParameterStructure) <!--inTOC-->
+- [Synchronization](user-Synchronization) <!--inTOC-->
 ## 2.3. Modules
 - [Loading modules](user-LoadingModules) <!--inTOC-->
 ## 2.4. Examples
